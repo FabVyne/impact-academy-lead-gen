@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impact Academy Lead Gen Tool</title>
+  <meta name="description" content="A static GitHub Pages lead generation assessment for Impact Academy planning conversations.">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div class="hero__content">
+        <span class="eyebrow">Lead Generation Tool</span>
+        <h1>Impact Academy Readiness Assessment</h1>
+        <p>Qualify sports academy prospects with a guided assessment for model fit, launch timing, funding, partnerships, facilities, staffing, and measurable impact.</p>
+      </div>
+    </section>
+
+    <section class="tool" data-lead-tool>
+      <div class="tool__intro">
+        <span class="eyebrow">Impact Academy Planner</span>
+        <h2>Build a qualified lead packet in minutes</h2>
+        <p>The tool scores the prospect locally in the browser and creates a planning summary that can be copied, downloaded, or sent as an email draft.</p>
+      </div>
+
+      <form class="tool__form">
+        <div class="tool__layout">
+          <div class="tool__questions" aria-label="Academy planning questions">
+            <fieldset class="group">
+              <legend>Academy Model</legend>
+              <label>
+                <span>Primary academy model</span>
+                <select name="academyModel" data-score-input required>
+                  <option value="">Select a model</option>
+                  <option value="Elite Performance Academy" data-score="14">Elite performance academy</option>
+                  <option value="Community Development Academy" data-score="12">Community development academy</option>
+                  <option value="Hybrid Impact Academy" data-score="18">Hybrid impact academy</option>
+                </select>
+              </label>
+              <label>
+                <span>Launch timeline</span>
+                <select name="launchTimeline" data-score-input required>
+                  <option value="">Select timing</option>
+                  <option value="0-6 months" data-score="16">0-6 months</option>
+                  <option value="6-12 months" data-score="18">6-12 months</option>
+                  <option value="12-24 months" data-score="14">12-24 months</option>
+                </select>
+              </label>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend>Scale and Priorities</legend>
+              <label>
+                <span>Year-one beneficiary target</span>
+                <select name="beneficiaryTarget" data-score-input required>
+                  <option value="">Select reach</option>
+                  <option value="Up to 500 participants" data-score="10">Up to 500 participants</option>
+                  <option value="500-5,000 participants" data-score="16">500-5,000 participants</option>
+                  <option value="5,000+ participants" data-score="20">5,000+ participants</option>
+                </select>
+              </label>
+              <div class="checks">
+                <span>Priority outcomes</span>
+                <label><input type="checkbox" name="priorityOutcomes" value="Talent development" data-score-input data-score="8"> Talent development</label>
+                <label><input type="checkbox" name="priorityOutcomes" value="Coach certification" data-score-input data-score="8"> Coach certification</label>
+                <label><input type="checkbox" name="priorityOutcomes" value="Community participation" data-score-input data-score="8"> Community participation</label>
+                <label><input type="checkbox" name="priorityOutcomes" value="Education and life skills" data-score-input data-score="8"> Education and life skills</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend>Operating Readiness</legend>
+              <label>
+                <span>Funding status</span>
+                <select name="fundingStatus" data-score-input required>
+                  <option value="">Select funding status</option>
+                  <option value="Exploring budget" data-score="6">Exploring budget</option>
+                  <option value="Seed funding identified" data-score="14">Seed funding identified</option>
+                  <option value="Multi-year funding committed" data-score="22">Multi-year funding committed</option>
+                </select>
+              </label>
+              <label>
+                <span>Partnership base</span>
+                <select name="partnershipBase" data-score-input required>
+                  <option value="">Select partnership base</option>
+                  <option value="Need partner mapping" data-score="6">Need partner mapping</option>
+                  <option value="Schools or clubs engaged" data-score="14">Schools or clubs engaged</option>
+                  <option value="Government, schools, clubs, and sponsors aligned" data-score="22">Government, schools, clubs, and sponsors aligned</option>
+                </select>
+              </label>
+              <label>
+                <span>Facilities and staffing</span>
+                <select name="facilityStaffing" data-score-input required>
+                  <option value="">Select readiness</option>
+                  <option value="Still assessing venues and staff" data-score="6">Still assessing venues and staff</option>
+                  <option value="Pilot venues or staff available" data-score="14">Pilot venues or staff available</option>
+                  <option value="Core venues and technical team ready" data-score="22">Core venues and technical team ready</option>
+                </select>
+              </label>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend>Follow-Up Details</legend>
+              <div class="contact-grid">
+                <label>
+                  <span>Full name</span>
+                  <input type="text" name="leadName" autocomplete="name" required>
+                </label>
+                <label>
+                  <span>Email address</span>
+                  <input type="email" name="leadEmail" autocomplete="email" required>
+                </label>
+                <label>
+                  <span>Organization</span>
+                  <input type="text" name="organization" autocomplete="organization">
+                </label>
+                <label>
+                  <span>Country or region</span>
+                  <input type="text" name="region" autocomplete="country-name">
+                </label>
+              </div>
+              <label>
+                <span>What should the planning session focus on?</span>
+                <textarea name="planningFocus" rows="4"></textarea>
+              </label>
+            </fieldset>
+          </div>
+
+          <aside class="result" aria-live="polite">
+            <span>Readiness Score</span>
+            <strong data-score-display>0</strong>
+            <p data-tier-display>Start answering the questions to see the academy readiness profile.</p>
+            <ul>
+              <li>Model recommendation</li>
+              <li>Budget and partnership signals</li>
+              <li>Impact metrics for follow-up</li>
+            </ul>
+            <div class="actions">
+              <button class="button button--primary" type="submit">Create Lead Packet</button>
+              <button class="button button--secondary" type="button" data-copy-summary>Copy Summary</button>
+              <button class="button button--secondary" type="button" data-download-csv>Download CSV</button>
+              <a class="button button--secondary" href="#" data-email-draft>Email Draft</a>
+            </div>
+            <p class="status" data-status role="status"></p>
+          </aside>
+        </div>
+      </form>
+
+      <section class="summary" data-summary hidden>
+        <div>
+          <span class="eyebrow">Lead Packet</span>
+          <h2>Planning Summary</h2>
+        </div>
+        <pre data-summary-output></pre>
+      </section>
+
+      <section class="feedback">
+        <div>
+          <span class="eyebrow">Tester Feedback</span>
+          <h2>Prototype Feedback</h2>
+        </div>
+        <div class="feedback__grid">
+          <label>
+            <span>Your role</span>
+            <select name="testerRole" data-feedback-field>
+              <option value="">Select role</option>
+              <option>Client or sponsor</option>
+              <option>Coach or sports lead</option>
+              <option>Parent or guardian</option>
+              <option>Athlete or youth participant</option>
+              <option>Program administrator</option>
+            </select>
+          </label>
+          <label>
+            <span>Rating</span>
+            <select name="testerRating" data-feedback-field>
+              <option value="">Select rating</option>
+              <option>5 - Ready to present</option>
+              <option>4 - Strong with small edits</option>
+              <option>3 - Useful but needs refinement</option>
+              <option>2 - Hard to follow</option>
+              <option>1 - Not ready</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          <span>Feedback notes</span>
+          <textarea name="testerNotes" rows="4" data-feedback-field></textarea>
+        </label>
+        <div class="feedback__actions">
+          <button class="button button--secondary" type="button" data-copy-feedback>Copy Feedback</button>
+          <a class="button button--secondary" href="#" data-email-feedback>Email Feedback</a>
+        </div>
+        <p class="status" data-feedback-status role="status"></p>
+      </section>
+    </section>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
